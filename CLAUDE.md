@@ -70,7 +70,7 @@ Pre-commit hooks (Husky) run Prettier on staged files and validate commit messag
 
 ### Dependencies
 
-When bumping `next`, bump `eslint-config-next` to the same version or newer in the same PR (Dependabot PRs that miss it get the `coupled-deps` label).
+When bumping `next`, bump `eslint-config-next` to the same version or newer in the same PR (Dependabot PRs that miss it fail the `Coupled Dependencies` check).
 
 ### Commits & Pull Requests
 
