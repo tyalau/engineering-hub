@@ -16,15 +16,15 @@
     "release": "turbo run build --filter=./packages/* && changeset publish"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.0.3",
-    "@commitlint/cli": "^21.2.3",
+    "@changesets/cli": "^3.1.0",
+    "@commitlint/cli": "^21.3.0",
     "@tyalau/commitlint-config": "workspace:*",
     "@tyalau/prettier-config": "workspace:*",
     "husky": "^9.1.7",
-    "lint-staged": "^17.0.8",
-    "prettier": "^3.9.10",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.0",
-    "turbo": "^2.9.14",
+    "turbo": "^2.11.13",
     "typescript": "5.9.2"
   },
   "packageManager": "pnpm@12.14.0",
