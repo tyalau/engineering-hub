@@ -4,6 +4,7 @@ A pnpm + Turborepo monorepo: a React component library (`@tyalau/ui`), shared to
 
 Context is layered. This file holds what applies everywhere. More specific rules load only where they apply:
 
+- `packages/ui/CLAUDE.md` — component structure, props, styling and stories for `@tyalau/ui`
 - `.claude/rules/story-conventions.md` — story Controls conventions (loads under `packages/ui/**`)
 
 ## Apps are boilerplate
@@ -70,6 +71,7 @@ Pre-commit hooks (Husky) run Prettier on staged files and validate commit messag
 ### Commits & Pull Requests
 
 - Commits follow Conventional Commits. The message explains the **why**, not just the what.
+- Keep the subject to 72 characters or fewer. Add a body only when the why isn't obvious from the subject: 2–4 sentences, no bullet lists restating the diff.
 - Link related GitHub issues in the PR and give reviewers context. CI must pass before requesting review.
 
 ## Code Quality
@@ -84,39 +86,9 @@ Pre-commit hooks (Husky) run Prettier on staged files and validate commit messag
 - Use `type` instead of `interface` for component props.
 - Use `React.ComponentProps<'div'>` (not `React.HTMLAttributes<HTMLDivElement>`) for prop types — covers `ref` natively on React 19.
 
-### @tyalau/ui Component Props
+### UI Components
 
-Define component props using these predefined values:
-
-**Color** (default: `primary`): `primary` | `secondary` | `warning` | `error` | `success` | `info`
-
-**Size** (default: `md`): `sm` | `md` | `lg`
-
-**Gap** (for Flex spacing): `xs` | `sm` | `md` | `lg` | `xl`
-
-**Reuse the shared type, don't re-declare it.** When you need these unions as a _type_ (story args, helper signatures, lookup maps), import `Size`/`Gap` from `src/shared/types.ts` or `ColorVariant` from `src/shared/colorVariants.ts` rather than re-writing the literal union (e.g. `'sm' | 'md' | 'lg'`). The CVA `variants.ts` files remain the definition site those types describe.
-
-### Component Structure
-
-Components live in `/src/components/<Name>/` with this file structure:
-
-```
-components/Button/
-├── Button.tsx          # Component implementation
-├── variants.ts         # CVA variant definitions
-├── Button.stories.tsx  # Storybook story
-└── index.tsx           # Barrel export
-```
-
-- **Variant system**: use `class-variance-authority` (CVA) for all component variants; organize complex styles in `variants.ts`.
-- **Composition**: use Radix `Slot` for polymorphic `asChild` support.
-- **Data attributes**: add `data-slot` and `data-variant`/`data-size` for styling and testing.
-- **Barrel export**: always export from `index.tsx` (`export { Button } from './Button'` and `export type { ButtonProps } from './Button'`).
-- **No dead or redundant utility classes**: every Tailwind class must have a visible effect on the element it is applied to. When adapting classes from shadcn/ui or another component, drop the ones that don't apply here. Flag these in code review:
-  - **Dead marker/context classes** — `group` with no `group-*` descendant; `peer` with no `peer-*` sibling.
-  - **Unused positioning context** — `relative` on an element with no absolutely-positioned (`absolute`/`inset-*`) descendant.
-  - **Redundant sizing** — `aspect-square` alongside `size-*` (or equal `w-*`/`h-*`); duplicate/overridden utilities from the same group (e.g. two `font-*` weights on the same element).
-  - **Classes for absent content** — `text-*`/`fill-current` color utilities on an element that renders no text or SVG using `currentColor`.
+Component structure, props, styling and story conventions for `@tyalau/ui` are in `packages/ui/CLAUDE.md`, which loads when you work in that package.
 
 ## GitHub Issue Formatting
 
