@@ -72,6 +72,8 @@ Pre-commit hooks (Husky) run Prettier on staged files and validate commit messag
 
 When bumping `next`, bump `eslint-config-next` to the same version or newer in the same PR (Dependabot PRs that miss it fail the `Coupled Dependencies` check).
 
+When bumping `playwright`, update the Playwright container image tag in `.github/workflows/ci.yml` (`mcr.microsoft.com/playwright:v<version>-noble`) to the same major.minor in the same PR. Otherwise the Test job runs against browsers that don't match the installed version.
+
 ### Commits & Pull Requests
 
 - Commits follow Conventional Commits. The message explains the **why**, not just the what.
