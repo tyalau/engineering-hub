@@ -13,8 +13,9 @@ updates:
     labels:
       - "dependencies"
     groups:
-      npm-patch:
+      npm-minor-patch:
         update-types:
+          - "minor"
           - "patch"
   - package-ecosystem: "github-actions"
     directory: "/" # Location of workflow files

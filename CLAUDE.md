@@ -68,6 +68,10 @@ A change is done only when all of these hold for the modules it touches:
 
 Pre-commit hooks (Husky) run Prettier on staged files and validate commit messages. Do not bypass them with `--no-verify`.
 
+### Dependencies
+
+When bumping `next`, bump `eslint-config-next` to the same version or newer in the same PR (Dependabot PRs that miss it get the `coupled-deps` label).
+
 ### Commits & Pull Requests
 
 - Commits follow Conventional Commits. The message explains the **why**, not just the what.
