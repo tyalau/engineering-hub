@@ -1,6 +1,6 @@
 # @tyalau/ui
 
-React component library on Radix UI and Tailwind CSS v4. Published to npm, so every change here needs a changeset (see the root `CLAUDE.md`). Repo-wide rules for boundaries, tokens and accessibility live in the root file and apply here too.
+React component library on Radix UI and Tailwind CSS v4. Published to npm, so user-facing changes here need a changeset (see the root `CLAUDE.md`). Repo-wide rules for boundaries, tokens and accessibility live in the root file and apply here too.
 
 ## Commands
 
