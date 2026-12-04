@@ -21,7 +21,7 @@ A monorepo for my shared front-end tooling: a React component library and shared
 
 ## Getting started
 
-Requires Node.js `>=24.14.1` and pnpm `>=10.6.3` (see `engines` in `package.json`).
+Node.js and pnpm versions are pinned in `engines` and `packageManager` in the root `package.json`.
 
 ```sh
 pnpm install
@@ -75,7 +75,7 @@ Select the packages, choose the bump (`major`, `minor` or `patch`), and write a 
 3. The merge runs the same workflow again, which builds the packages, publishes the new versions to npm and pushes the git tags.
 
 > [!NOTE]
-> Temporary, while testing: the repo is in Changesets pre mode, so versions are published as `x.y.z-beta.n` under the `beta` tag. Only `@tyalau/eslint-config` is released for now; the other published packages are listed under `ignore` in `.changeset/config.json`. When testing is done, run `pnpm changeset pre exit`, empty `ignore`, and delete this note.
+> The repo is in Changesets pre mode, so versions are published as `x.y.z-beta.n` under the `beta` tag. When testing is done, run `pnpm changeset pre exit` and delete this note.
 
 ## License
 
