@@ -6,6 +6,7 @@ Context is layered. This file holds what applies everywhere. More specific rules
 
 - `packages/ui/CLAUDE.md` — component structure, props, styling and stories for `@tyalau/ui`
 - `.claude/rules/story-conventions.md` — story Controls conventions (loads under `packages/ui/**`)
+- `.claude/rules/` — general frontend rules
 
 ## Apps are boilerplate
 
@@ -31,18 +32,15 @@ apps/*, packages/ui  ──►  @tyalau/eslint-config, @tyalau/typescript-config
 
 Tokens are CSS variables in `packages/ui/src/styles.css` (`:root` and `.dark`, OKLCH), exposed to Tailwind through `@theme inline`.
 
-- Style with **semantic token utilities** only: `bg-primary text-primary-foreground`, `border-border`, `text-muted-foreground`, `ring-ring`, and the status colors `error`, `warning`, `success`, `info`.
-- Never hardcode colors (`#fff`, `rgb()`, `oklch()`, `bg-blue-500`) in components or apps. If a color is missing, add a token instead.
+- Semantic utilities include `bg-primary text-primary-foreground`, `border-border`, `ring-ring`, and the status colors `error`, `warning`, `success`, `info`.
 - A new token must be defined in **both** `:root` and `.dark`, and mapped in `@theme inline`. Pair every surface token with a `-foreground` token.
 - Tokens already switch with the `.dark` class, so you rarely need `dark:` variants. Use one only for a deliberate dark-only adjustment of a token (as `RadioCard` does with `dark:bg-input/30`), never to swap in a different color.
-- Avoid Tailwind arbitrary values (`w-[137px]`, `text-[#333]`). Use the scale, or add a token if the value is a design decision.
 
 ## Accessibility & Radix UI
 
 - Build interactive components on **Radix primitives** (`import { Dialog } from 'radix-ui'`, the single `radix-ui` package) rather than hand-rolling focus, keyboard or ARIA behavior.
-- Keep keyboard support, focus management and visible focus (`focus-visible:ring-*`) intact. Never remove an outline without a replacement.
-- Form controls need an accessible name: use the `Field` / `Label` components, or `aria-label` for icon-only controls (`IconButton` requires one).
-- Use real elements (`button`, `a`, `input`). `jsx-a11y` is enabled in `@tyalau/eslint-config/react`; do not disable its rules to make code pass.
+- Use the `Field` / `Label` components for form controls. `IconButton` requires an `aria-label`.
+- `jsx-a11y` is enabled in `@tyalau/eslint-config/react`.
 - The Storybook a11y addon runs on every story. Do not suppress violations — fix them or ask.
 
 ## Workflow
@@ -70,8 +68,6 @@ Pre-commit hooks (Husky) run Prettier on staged files and validate commit messag
 
 ### Dependencies
 
-When bumping `next`, bump `eslint-config-next` to the same version or newer in the same PR.
-
 When bumping `playwright`, update the Playwright container image tag in `.github/workflows/ci.yml` (`mcr.microsoft.com/playwright:v<version>-noble`) to the same major.minor in the same PR. Otherwise the Test job runs against browsers that don't match the installed version.
 
 ### Commits & Pull Requests
@@ -85,12 +81,6 @@ When bumping `playwright`, update the Playwright container image tag in `.github
 - Follow the ESLint config (`@tyalau/eslint-config`: `base`, `react` or `next`), the Prettier config (`@tyalau/prettier-config`, sorts imports) and the TypeScript config (`@tyalau/typescript-config`: `nextjs`, `react-library` or `base`).
 - **Naming**: published packages use the `@tyalau/` namespace. `web` is port 3000, `docs` is port 3001.
 - **Styling decisions** (spacing, font weight, color defaults): reference what popular libraries do (Bootstrap, MUI, Chakra UI, Tailwind prose) before recommending a value.
-
-### React Components
-
-- No need to import React (React 17+ JSX transform).
-- Use `type` instead of `interface` for component props.
-- Use `React.ComponentProps<'div'>` (not `React.HTMLAttributes<HTMLDivElement>`) for prop types — covers `ref` natively on React 19.
 
 ### UI Components
 
