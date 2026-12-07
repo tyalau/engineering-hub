@@ -86,21 +86,6 @@ When bumping `playwright`, update the Playwright container image tag in `.github
 
 Component structure, props, styling and story conventions for `@tyalau/ui` are in `packages/ui/CLAUDE.md`, which loads when you work in that package.
 
-## GitHub Issue Formatting
+## GitHub Issues
 
-When creating or updating GitHub issues, use this exact structure.
-
-**Title**: start with an action verb ("Fix", "Add", "Update"), e.g. `Fix unhandled token color mixings in dark mode`.
-
-**Body** must include these three headers:
-
-1. **🎯 Goal** — 1-2 sentence statement of what the issue solves
-2. **🛠️ Implementation Steps** — checkbox list of changes needed. Wrap file paths, commands and code references in backticks (e.g., `` `packages/ui/src/styles.css` ``, `` `pnpm build` ``)
-3. **✅ Definition of Done** — clear acceptance criteria in bullet points
-
-**Labels** — always assign one of each:
-
-- `type:` — `type:bug`, `type:feature`, `type:refactor`, `type:engineering`, `type:docs`, `type:dx`
-- `scope:` — `scope:ui`, `scope:configs`, `scope:starter`, `scope:workflows`
-
-**Project fields**: Project "Engineering Hub"; Phase selected from the project's predefined phases (required); Assignee `@tyalau` unless otherwise specified.
+Use the `create-issue` skill to open or update issues. It holds the required format, labels and project fields.
