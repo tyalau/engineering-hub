@@ -63,7 +63,7 @@ A change is done only when all of these hold for the modules it touches:
 2. `pnpm check-types` passes.
 3. `pnpm test` passes (UI behavior is covered by stories; add or update the story for any component change).
 4. `pnpm build` succeeds.
-5. A changeset is added for a user-facing change (feature, fix or breaking change) in a **published** package (`@tyalau/ui`, `@tyalau/eslint-config`, `@tyalau/typescript-config`, `@tyalau/prettier-config`). Not for dependency bumps, docs, CI, tests or refactors. Apps and `@tyalau/commitlint-config` never need one. The repo is in Changesets pre mode (`beta`).
+5. A changeset is added for a user-facing change (feature, fix or breaking change) in a **published** package (`@tyalau/ui`, `@tyalau/eslint-config`, `@tyalau/typescript-config`, `@tyalau/prettier-config`). Not for dependency bumps (unless a runtime dependency of a published package changes behavior consumers see, such as new lint rules), docs, CI, tests or refactors. Apps and `@tyalau/commitlint-config` never need one. The repo is in Changesets pre mode (`beta`).
 6. No boundary or token rule above is violated.
 
 Pre-commit hooks (Husky) run Prettier on staged files and validate commit messages. Do not bypass them with `--no-verify`.

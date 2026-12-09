@@ -15,7 +15,7 @@ Map files to packages with each `packages/*/package.json` / `apps/*/package.json
 
 ## 2. Is a changeset needed?
 
-Use the rule in the root `CLAUDE.md` (Definition of Done). If none is needed, say so and stop. If it is borderline, for example a runtime-dependency bump that changes behavior consumers can see, ask the user.
+Use the rule in the root `CLAUDE.md` (Definition of Done). If none is needed, say so and stop. If it is borderline, ask the user.
 
 Config is in pre mode (`beta`), so releases come out as `-beta.N`.
 
