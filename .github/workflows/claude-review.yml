@@ -55,7 +55,9 @@ jobs:
             the code might be used. List at most 5 findings, most important first, and
             quote the rule each one breaks. No severity labels and no verdict header such
             as "changes requested". If you find nothing, say so in one line.
-            Do not push, approve or request changes. Comment only.
+            Post the review as a single PR comment with
+            `gh pr comment ${{ github.event.pull_request.number }} --body "<review>"`,
+            even when you found nothing. Do not push, approve or request changes.
           claude_args: |
             --max-turns 10
             --allowedTools "mcp__github_inline_comment__create_inline_comment,Read,Grep,Glob,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*)"
