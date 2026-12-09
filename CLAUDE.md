@@ -28,6 +28,8 @@ apps/*, packages/ui  ──►  @tyalau/eslint-config, @tyalau/typescript-config
 - Declare internal dependencies as `workspace:*`. Prefer workspace imports over relative cross-package paths.
 - A new shared concern gets a new package under `packages/` named `@tyalau/<name>`. Do not create `@repo/*` packages.
 
+Import boundaries are enforced by `no-restricted-imports` in each package's `eslint.config.mjs`: `packages/ui` may not import `next` or `apps/*`, and apps may not import `src` or reach into `packages/` by relative path. The leaf-package rule for the config packages and the `devDependencies`-only rule are not linted; check them in review.
+
 ## Design Tokens
 
 Tokens are CSS variables in `packages/ui/src/styles.css` (`:root` and `.dark`, OKLCH), exposed to Tailwind through `@theme inline`.

@@ -15,4 +15,25 @@ export default defineConfig([
     },
   },
   ...storybook.configs['flat/recommended'],
+
+  // Architecture boundaries (see the root CLAUDE.md): the library never depends on an app or on Next.js
+  {
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['next', 'next/*', '@next/*'],
+              message: '@tyalau/ui must stay framework-agnostic React. Do not import Next.js.',
+            },
+            {
+              group: ['**/apps/**'],
+              message: 'packages/* must never import from apps/*.',
+            },
+          ],
+        },
+      ],
+    },
+  },
 ])
