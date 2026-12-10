@@ -12,10 +12,16 @@ jobs:
       configuration-path: .github/labeler.yml
 
   assign:
+    # Bots cannot be assignees
+    if: github.event.pull_request.user.type != 'Bot'
     permissions:
-      contents: read
       pull-requests: write
     runs-on: ubuntu-latest
     steps:
-      - name: Auto-assign PR to creator
-        uses: toshimaru/auto-author-assign@v3.1.1
+      - name: Assign the PR to its author
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: gh pr edit "$PR_NUMBER" --add-assignee "$AUTHOR"
