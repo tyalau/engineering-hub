@@ -55,6 +55,6 @@ Define component props using these predefined values:
 ## Stories and Tests
 
 - Every component needs a `<Name>.stories.tsx`. Stories are the tests: `pnpm test` runs them in the browser, and the a11y addon reports violations (set to `todo` in `.storybook/preview.tsx`, so they do not fail the run yet — still fix the ones you introduce).
-- Follow the existing shape: `title: 'Components/<Name>'`, `tags: ['autodocs']`, `argTypes` for every prop, and meta-level `args` that match the defaults.
+- Follow the existing shape: `title: 'Components/<Name>'`, `argTypes` for every prop, and meta-level `args` that match the defaults. No need to add `tags: ['autodocs']`; `.storybook/preview.tsx` sets it for every story.
 - Controls conventions for stories that hardcode props are in `.claude/rules/story-conventions.md`.
 - Look up component props with the Storybook MCP rather than guessing them.

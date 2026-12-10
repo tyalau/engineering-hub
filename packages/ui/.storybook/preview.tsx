@@ -1,9 +1,12 @@
 import { withThemeByClassName } from '@storybook/addon-themes'
 import type { Preview } from '@storybook/react-vite'
 import { Toaster } from '../src/components/Toast/Toast'
+import { ThemedDocsContainer } from './ThemedDocsContainer'
 
 const preview: Preview = {
+  tags: ['autodocs'],
   parameters: {
+    docs: { container: ThemedDocsContainer },
     backgrounds: { disable: true },
     a11y: {
       // non-blocking in CI

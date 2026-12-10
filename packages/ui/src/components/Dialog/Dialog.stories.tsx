@@ -24,7 +24,6 @@ type StoryArgs = React.ComponentProps<typeof Dialog> & {
 const meta: Meta<StoryArgs> = {
   title: 'Components/Dialog',
   component: Dialog,
-  tags: ['autodocs'],
   argTypes: {
     size: { control: 'select', options: sizes },
   },

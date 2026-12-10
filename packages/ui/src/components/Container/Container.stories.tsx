@@ -4,7 +4,6 @@ import { Container } from './Container'
 const meta: Meta<typeof Container> = {
   title: 'Components/Container',
   component: Container,
-  tags: ['autodocs'],
   argTypes: {
     size: {
       control: 'select',

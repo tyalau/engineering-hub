@@ -5,7 +5,6 @@ import { IconButton } from './IconButton'
 const meta: Meta<typeof IconButton> = {
   title: 'Components/IconButton',
   component: IconButton,
-  tags: ['autodocs'],
   argTypes: {
     variant: {
       control: 'select',

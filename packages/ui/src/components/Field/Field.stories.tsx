@@ -8,7 +8,6 @@ import { Field } from './Field'
 const meta: Meta<typeof Field> = {
   title: 'Components/Field',
   component: Field,
-  tags: ['autodocs'],
   argTypes: {
     direction: { control: 'select', options: ['vertical', 'horizontal'] },
     size: { control: 'select', options: ['sm', 'md', 'lg'] },

@@ -14,7 +14,6 @@ type StoryArgs = React.ComponentProps<typeof RadioCard.Root> & {
 const meta: Meta<StoryArgs> = {
   title: 'Components/RadioCard',
   component: RadioCard.Root,
-  tags: ['autodocs'],
   argTypes: {
     // onValueChange is a callback — it belongs in the Actions panel, not the
     // Controls table, so hide the row entirely (the fn() spy still logs/tests).

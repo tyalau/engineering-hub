@@ -5,7 +5,6 @@ import { ClientOnly } from './ClientOnly'
 const meta: Meta<typeof ClientOnly> = {
   title: 'Utilities/ClientOnly',
   component: ClientOnly,
-  tags: ['autodocs'],
   parameters: {
     docs: {
       description: {
