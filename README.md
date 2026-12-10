@@ -2,6 +2,8 @@
 
 A monorepo for my shared front-end tooling: a React component library and shared ESLint, Prettier and TypeScript configs, plus two Next.js apps that consume them. Built with pnpm workspaces and [Turborepo](https://turborepo.dev/).
 
+Browse the components in the [live Storybook](https://tyalau.github.io/engineering-hub/).
+
 ## Packages
 
 | Package                                                   | Description                                                         |
