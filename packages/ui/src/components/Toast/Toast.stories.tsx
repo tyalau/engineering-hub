@@ -6,7 +6,6 @@ import { Toaster, toast } from './Toast'
 const meta: Meta<typeof Toaster> = {
   title: 'Components/Toast',
   component: Toaster,
-  tags: ['autodocs'],
   parameters: { controls: { disable: true } },
 }
 

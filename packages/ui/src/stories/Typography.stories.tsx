@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta: Meta = {
   title: 'Foundation/Typography',
-  tags: ['autodocs'],
   parameters: {
     controls: { disable: true },
     docs: {

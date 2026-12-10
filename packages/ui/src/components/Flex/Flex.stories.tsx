@@ -4,7 +4,6 @@ import { Flex } from './Flex'
 const meta: Meta<typeof Flex> = {
   title: 'Components/Flex',
   component: Flex,
-  tags: ['autodocs'],
   argTypes: {
     inline: {
       control: 'boolean',

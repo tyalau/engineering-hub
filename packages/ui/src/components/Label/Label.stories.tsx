@@ -4,7 +4,6 @@ import { Label } from './Label'
 const meta: Meta<typeof Label> = {
   title: 'Components/Label',
   component: Label,
-  tags: ['autodocs'],
   args: {
     children: 'Email address',
   },

@@ -6,7 +6,6 @@ import { Portal } from './Portal'
 const meta: Meta<typeof Portal> = {
   title: 'Utilities/Portal',
   component: Portal,
-  tags: ['autodocs'],
   parameters: {
     docs: {
       description: {

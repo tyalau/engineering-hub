@@ -7,7 +7,6 @@ import { InputGroup } from './InputGroup'
 const meta: Meta<typeof InputGroup> = {
   title: 'Components/InputGroup',
   component: InputGroup,
-  tags: ['autodocs'],
   argTypes: {
     size: { control: 'select', options: ['sm', 'md', 'lg'] },
     start: { control: false },
