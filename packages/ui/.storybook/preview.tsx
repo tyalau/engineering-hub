@@ -1,6 +1,7 @@
 import { withThemeByClassName } from '@storybook/addon-themes'
 import type { Preview } from '@storybook/react-vite'
 import { Toaster } from '../src/components/Toast/Toast'
+import '../src/styles.css'
 import { ThemedDocsContainer } from './ThemedDocsContainer'
 
 const preview: Preview = {
