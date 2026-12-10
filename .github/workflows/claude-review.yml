@@ -6,7 +6,6 @@ on:
     # Skip PRs that only change files the rules cannot review
     paths-ignore:
       - "pnpm-lock.yaml"
-      - "**/CHANGELOG.md"
       - ".changeset/**"
 
 # A new push replaces the review of the previous one
