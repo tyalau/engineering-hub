@@ -6,7 +6,7 @@ Context is layered. This file holds what applies everywhere. More specific rules
 
 - `packages/ui/CLAUDE.md` — component structure, props, styling and stories for `@tyalau/ui`
 - `.claude/rules/story-conventions.md` — story Controls conventions (loads under `packages/ui/**`)
-- `.claude/rules/` — general frontend rules
+- `.claude/rules/` and `.claude/skills/` — general frontend rules and the `changeset` and `dependabot-triage` skills. These are synced from [tyalau/.github](https://github.com/tyalau/.github) (`claude/rules`, `claude/skills`) with `pnpm sync:claude` (a weekly workflow opens a PR when they change). Do not edit them here. `styling.md`, `story-conventions.md` and the `create-issue` skill are local to this repo.
 
 ## Apps are boilerplate
 

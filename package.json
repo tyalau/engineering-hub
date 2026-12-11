@@ -12,6 +12,7 @@
     "check-types": "turbo run check-types",
     "prepare": "husky",
     "changeset": "changeset",
+    "sync:claude": "pnpm dlx degit tyalau/.github/claude/rules .claude/rules --force && pnpm dlx degit tyalau/.github/claude/skills .claude/skills --force",
     "version-packages": "changeset version",
     "release": "turbo run build --filter=./packages/* && changeset publish"
   },

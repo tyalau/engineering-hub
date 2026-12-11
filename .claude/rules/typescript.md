@@ -3,6 +3,8 @@ paths:
   - '**/*.{ts,tsx}'
 ---
 
+<!-- Synced from tyalau/.github (claude/rules). Edit it there, not in the repo that uses it. -->
+
 # TypeScript
 
 - Avoid `as` casts and `!` assertions. Fix the type or narrow it. Cast only at a boundary (DOM, parsed JSON) and say why.

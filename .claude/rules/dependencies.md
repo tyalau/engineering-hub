@@ -5,6 +5,8 @@ paths:
   - '.github/dependabot.yml'
 ---
 
+<!-- Synced from tyalau/.github (claude/rules). Edit it there, not in the repo that uses it. -->
+
 # Dependencies
 
 - Add a dependency only when needed, and prefer what the platform or an existing dependency already provides.

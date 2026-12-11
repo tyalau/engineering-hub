@@ -1,7 +1,9 @@
 ---
 name: changeset
-description: Add a changeset for the current changes: check the root CLAUDE.md rule, pick package(s) and bump type, draft the entry, and write it to `.changeset/` after the user confirms. Use when the user asks to add a changeset, or before a PR that touches published packages.
+description: Add a changeset for the current changes: check the root CLAUDE.md rule, pick package(s) and bump type, draft the entry, and write it to `.changeset/` after the user confirms. Use when the user asks to add a changeset, or before a PR that changes something users of a package or app can see.
 ---
+
+<!-- Synced from tyalau/.github (claude/skills). Edit it there, not in the repo that uses it. -->
 
 # Changeset
 
@@ -9,25 +11,25 @@ Decide if a changeset is needed, draft it, **show the draft and wait for confirm
 
 ## 1. Find what changed
 
-Compare against the base: `git diff main...HEAD --name-only` (or `git diff main --name-only` for uncommitted work). Also read the diffs, since file paths alone don't show whether a dependency is runtime or dev.
+Compare against the base: `git diff main...HEAD --name-only` (or `git diff main --name-only` for uncommitted work). Also read the diffs, since file paths alone don't show whether a dependency is runtime or dev, or whether a change is visible to users.
 
-Map files to packages with each `packages/*/package.json` / `apps/*/package.json` `name` and `private` fields. Existing files in `.changeset/` (except `README.md`) may already cover the change; don't duplicate them.
+Map files to packages with the `name` and `private` fields of each `package.json` (a single-package repo has one). Existing files in `.changeset/` (except `README.md`) may already cover the change; don't duplicate them.
 
 ## 2. Is a changeset needed?
 
 Use the rule in the root `CLAUDE.md` (Definition of Done). If none is needed, say so and stop. If it is borderline, ask the user.
 
-Config is in pre mode (`beta`), so releases come out as `-beta.N`.
+If `.changeset/pre.json` exists the repo is in pre mode, so releases come out as prereleases (for example `-beta.N`).
 
 ## 3. Pick packages and bump type
 
-Only list packages whose published output changed. Dependents are bumped automatically (`updateInternalDependencies: "patch"`), so don't add them by hand.
+Only list packages whose output changed. Dependents are bumped according to `updateInternalDependencies` in `.changeset/config.json`, so don't add them by hand. A private app has nothing to publish; its changeset produces a version bump and a `CHANGELOG.md` entry.
 
-| Type    | Use for                                                                                                                                 |
-| ------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Type    | Use for                                                                                                                                  |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | `major` | Breaking: removed or renamed props/exports/config, changed defaults that break consumers, raised `engines` minimum, narrowed peer range |
-| `minor` | New feature or option, new component, new config rule/override, widened peer range                                                      |
-| `patch` | Bug fix, small visual/token tweak                                                                                                       |
+| `minor` | New feature or option, new component, new config rule/override, widened peer range                                                       |
+| `patch` | Bug fix, small visual/token tweak                                                                                                        |
 
 When unsure between two types, state both and recommend one.
 
@@ -37,13 +39,13 @@ Format of `.changeset/<kebab-case-name>.md`:
 
 ```md
 ---
-'@tyalau/ui': minor
+'my-package': minor
 ---
 
 Add `size` prop to `Badge`
 ```
 
-Rules (CI `validate-changeset.yml` fails otherwise):
+Rules (CI `validate-changeset` fails otherwise):
 
 - The **first non-empty line after the front matter must start with a letter (A-Z, a-z)**. No leading backtick, bullet, `#`, digit, or quote. Reword instead: write "Update `Foo` ..." not "`Foo` is updated ...".
 - Use single-quoted package names in the front matter, matching existing files.
