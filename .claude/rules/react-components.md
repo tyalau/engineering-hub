@@ -3,6 +3,8 @@ paths:
   - '**/*.tsx'
 ---
 
+<!-- Synced from tyalau/.github (claude/rules). Edit it there, not in the repo that uses it. -->
+
 # React Components
 
 - No need to import React (React 17+ JSX transform).

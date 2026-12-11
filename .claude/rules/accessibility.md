@@ -3,6 +3,8 @@ paths:
   - '**/*.tsx'
 ---
 
+<!-- Synced from tyalau/.github (claude/rules). Edit it there, not in the repo that uses it. -->
+
 # Accessibility
 
 - Use native elements first. Use ARIA only when native semantics are not enough.
