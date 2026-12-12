@@ -1,5 +1,11 @@
 # @tyalau/eslint-config
 
+## 0.1.0-beta.2
+
+### Minor Changes
+
+- 7ad0283: Remove `turbo/no-undeclared-env-vars` and the `eslint-plugin-turbo` dependency from the presets
+
 ## 0.1.0-beta.1
 
 ### Minor Changes
