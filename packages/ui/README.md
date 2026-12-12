@@ -20,11 +20,13 @@ Import the prebuilt CSS once, at your app's entry point (e.g. `app/layout.tsx` o
 import '@tyalau/ui/styles.css'
 ```
 
-The stylesheet is self-contained, so you don't need to install or configure Tailwind yourself. It includes:
+The stylesheet is self-contained, so you don't need to install or configure Tailwind to use the components. It includes:
 
-- Tailwind's base reset (Preflight) and every utility the components use
+- Tailwind's base reset (Preflight) and the utilities the components use
 - Light and dark theme tokens
 - The Inter and JetBrains Mono fonts, loaded from Google Fonts
+
+**Styling your own elements:** the stylesheet is not a full Tailwind build. It only contains the utilities the components themselves use, so a class like `p-8` or `bg-emerald-500` in your app may do nothing. To use Tailwind classes in your own code, install Tailwind v4 in your app. Otherwise, style your elements with the components' props (such as `Flex` with `gap` and `align`, or `Container`) and your own CSS using the theme tokens (`var(--primary)`, `var(--border)`).
 
 ### 2. Import components
 
@@ -117,6 +119,16 @@ Colors, radius, and fonts are CSS custom properties. Override them after importi
 
 Available tokens include `--background`, `--foreground`, `--primary`, `--secondary`, `--muted`, `--accent`, `--border`, `--input`, `--ring` and `--radius`, plus `--warning`, `--error`, `--success`, `--info` and a `-foreground` pair for each color. Fonts are set by `--font-body-data` and `--font-mono-data`.
 
+### Using with another CSS framework
+
+The stylesheet declares its cascade layers (`theme`, `base`, `components`, `utilities`) when it loads. If you also use a library that declares its own layers, such as Chakra UI, declare the order yourself in a stylesheet that loads before both, with the library's layers last so its utilities win:
+
+```css
+@layer reset, base, tokens, recipes, theme, components, utilities;
+```
+
+Skip this if `@tyalau/ui` is your only CSS framework.
+
 ## 🛠️ Utilities
 
 `cn` merges class names and resolves Tailwind conflicts, the same way the components do internally:
@@ -124,8 +136,10 @@ Available tokens include `--background`, `--foreground`, `--primary`, `--seconda
 ```ts
 import { cn } from '@tyalau/ui/lib/utils'
 
-cn('px-2 py-1', isActive && 'bg-primary', 'px-4') // → 'py-1 bg-primary px-4'
+cn('flex gap-2', isActive && 'font-semibold', 'gap-4') // → 'flex font-semibold gap-4'
 ```
+
+`cn` only merges class names. The styles for them must exist in your CSS (see "Styling your own elements" above).
 
 ## ⚛️ Next.js (App Router)
 
