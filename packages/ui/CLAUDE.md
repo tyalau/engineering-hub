@@ -29,6 +29,7 @@ components/Button/
 - **Composition**: use Radix `Slot` for polymorphic `asChild` (see `Button.tsx`).
 - **Data attributes**: set `data-slot` on the element a component renders, plus `data-variant` / `data-size` where those props exist. They are used for styling and testing. (`ClientOnly`, `Field` and `Toast` render no element of their own and have none.)
 - **Class merging**: combine classes with `cn()` from `@tyalau/ui/lib/utils`. Within this package that path resolves to `src/` through `tsconfig` `paths`; use relative imports for everything else.
+- **Relative imports end in `.js`**: write `./variants.js` and `../Portal/index.js`, never `./variants` or `../Portal`. TypeScript keeps the specifier as written, and the published `dist` must be valid Node ESM. `module: nodenext` in `tsconfig.json` makes `pnpm check-types` fail on a missing extension.
 - **Null checks**: use `isDefined()` from `src/lib/utils.ts`. The `eqeqeq` rule forbids `!= null`.
 
 ## Component Props

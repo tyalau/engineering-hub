@@ -1,1 +1,1 @@
-export { Portal, type PortalProps } from './Portal'
+export { Portal, type PortalProps } from './Portal.js'

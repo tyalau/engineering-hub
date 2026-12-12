@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority'
-import type { Gap } from '../../shared/types'
+import type { Gap } from '../../shared/types.js'
 
 export const flexVariants = cva('flex', {
   variants: {

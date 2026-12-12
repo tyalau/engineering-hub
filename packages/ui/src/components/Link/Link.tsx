@@ -2,7 +2,7 @@ import { isValidElement } from 'react'
 import { cn } from '@tyalau/ui/lib/utils'
 import { ExternalLink } from 'lucide-react'
 import { Slot } from 'radix-ui'
-import { linkVariants, type LinkVariantProps } from './variants'
+import { linkVariants, type LinkVariantProps } from './variants.js'
 
 export type LinkProps = React.ComponentProps<'a'> &
   LinkVariantProps & {

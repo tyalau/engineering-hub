@@ -11,5 +11,5 @@ export {
   type DialogTriggerProps,
   type DialogContentProps,
   type DialogCloseProps,
-} from './Dialog'
-export { dialogContentVariants, type DialogContentVariantProps } from './variants'
+} from './Dialog.js'
+export { dialogContentVariants, type DialogContentVariantProps } from './variants.js'

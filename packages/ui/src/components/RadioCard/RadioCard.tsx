@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import { cn, isDefined } from '@tyalau/ui/lib/utils'
 import { RadioGroup as RadioGroupPrimitive } from 'radix-ui'
-import { radioCardItemVariants, type RadioCardItemVariantProps } from './variants'
+import { radioCardItemVariants, type RadioCardItemVariantProps } from './variants.js'
 
 export type RadioCardRootProps = React.ComponentProps<typeof RadioGroupPrimitive.Root>
 

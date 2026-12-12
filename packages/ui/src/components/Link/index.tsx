@@ -1,2 +1,2 @@
-export { Link, type LinkProps } from './Link'
-export { linkVariants, type LinkVariantProps } from './variants'
+export { Link, type LinkProps } from './Link.js'
+export { linkVariants, type LinkVariantProps } from './variants.js'

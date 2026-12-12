@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority'
-import type { ColorVariant } from '../../shared/colorVariants'
+import type { ColorVariant } from '../../shared/colorVariants.js'
 
 // Spinner has no solid/outline/ghost axis, so it can't reuse the shared compound-variant
 // classes — but keying this map by `ColorVariant` makes any future color added to the

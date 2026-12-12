@@ -1,5 +1,5 @@
 import { cn } from '@tyalau/ui/lib/utils'
-import { spinnerVariants, type SpinnerVariantProps } from './variants'
+import { spinnerVariants, type SpinnerVariantProps } from './variants.js'
 
 export type SpinnerProps = React.ComponentProps<'div'> &
   SpinnerVariantProps & {

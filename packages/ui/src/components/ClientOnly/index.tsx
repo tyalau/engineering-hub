@@ -1,1 +1,1 @@
-export { ClientOnly, type ClientOnlyProps } from './ClientOnly'
+export { ClientOnly, type ClientOnlyProps } from './ClientOnly.js'

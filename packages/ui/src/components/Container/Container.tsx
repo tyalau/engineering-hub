@@ -1,5 +1,5 @@
 import { cn } from '@tyalau/ui/lib/utils'
-import { containerVariants, type ContainerVariantProps } from './variants'
+import { containerVariants, type ContainerVariantProps } from './variants.js'
 
 export type ContainerProps = React.ComponentProps<'div'> & ContainerVariantProps
 

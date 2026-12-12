@@ -1,2 +1,2 @@
-export { Input, type InputProps } from './Input'
-export { inputVariants, type InputVariantProps } from './variants'
+export { Input, type InputProps } from './Input.js'
+export { inputVariants, type InputVariantProps } from './variants.js'

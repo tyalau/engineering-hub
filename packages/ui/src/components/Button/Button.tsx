@@ -1,7 +1,7 @@
 import { isValidElement } from 'react'
 import { cn } from '@tyalau/ui/lib/utils'
 import { Slot } from 'radix-ui'
-import { buttonVariants, type ButtonVariantProps } from './variants'
+import { buttonVariants, type ButtonVariantProps } from './variants.js'
 
 export type ButtonProps = React.ComponentProps<'button'> &
   ButtonVariantProps & {

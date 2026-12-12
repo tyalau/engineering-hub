@@ -1,8 +1,8 @@
 'use client'
 
 import { cn, isDefined } from '@tyalau/ui/lib/utils'
-import { FieldContext, useFieldContext } from '../../shared/FieldContext'
-import type { Size } from '../../shared/types'
+import { FieldContext, useFieldContext } from '../../shared/FieldContext.js'
+import type { Size } from '../../shared/types.js'
 
 const offsets: Record<
   Size,

@@ -1,8 +1,8 @@
 'use client'
 
 import { cn } from '@tyalau/ui/lib/utils'
-import { useFieldContext } from '../../shared/FieldContext'
-import { inputVariants, type InputVariantProps } from './variants'
+import { useFieldContext } from '../../shared/FieldContext.js'
+import { inputVariants, type InputVariantProps } from './variants.js'
 
 export type InputProps = Omit<React.ComponentProps<'input'>, 'size'> & InputVariantProps
 

@@ -1,5 +1,5 @@
 import { cn } from '@tyalau/ui/lib/utils'
-import { flexVariants, type FlexVariantProps } from './variants'
+import { flexVariants, type FlexVariantProps } from './variants.js'
 
 export type FlexProps = React.ComponentProps<'div'> & FlexVariantProps
 
