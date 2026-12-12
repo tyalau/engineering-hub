@@ -4,11 +4,11 @@ Shareable [ESLint flat configs](https://eslint.org/docs/latest/use/configure/con
 
 ## 📦 Available Configs
 
-| Entry point                   | Use for                              | Includes                                                                                      |
-| :---------------------------- | :----------------------------------- | :-------------------------------------------------------------------------------------------- |
-| `@tyalau/eslint-config/base`  | Plain TypeScript / JavaScript, Node  | `@eslint/js` recommended, `typescript-eslint` recommended, extra style rules, Turborepo rules |
-| `@tyalau/eslint-config/react` | React apps and libraries (e.g. Vite) | `base` + React, JSX runtime, Hooks, React Refresh, and `jsx-a11y` recommended                 |
-| `@tyalau/eslint-config/next`  | Next.js apps                         | `base` + `eslint-config-next` Core Web Vitals and React rules                                 |
+| Entry point                   | Use for                              | Includes                                                                      |
+| :---------------------------- | :----------------------------------- | :---------------------------------------------------------------------------- |
+| `@tyalau/eslint-config/base`  | Plain TypeScript / JavaScript, Node  | `@eslint/js` recommended, `typescript-eslint` recommended, extra style rules  |
+| `@tyalau/eslint-config/react` | React apps and libraries (e.g. Vite) | `base` + React, JSX runtime, Hooks, React Refresh, and `jsx-a11y` recommended |
+| `@tyalau/eslint-config/next`  | Next.js apps                         | `base` + `eslint-config-next` Core Web Vitals and React rules                 |
 
 ## 🚀 Getting Started
 
@@ -78,7 +78,6 @@ On top of the recommended presets, `base` enforces:
 - **Flatter control flow**: `no-else-return`, `no-lonely-if`, `no-negated-condition`, `no-unneeded-ternary`
 - **Modern syntax**: `prefer-template`, `prefer-destructuring`, `prefer-spread`, `prefer-rest-params`, `object-shorthand`
 - **No stray logging**: `no-console` warns, except for `console.warn` and `console.error`
-- **Declared env vars**: `turbo/no-undeclared-env-vars` flags environment variables missing from `turbo.json` (only applies in Turborepo projects)
 
 `react` and `next` also require an explicit `type` on `<button>`, self-closing tags for empty elements, and stable `key`s instead of array indexes. They turn off `react-hooks/exhaustive-deps`.
 
