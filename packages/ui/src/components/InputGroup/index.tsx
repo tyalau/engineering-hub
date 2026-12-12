@@ -1,1 +1,1 @@
-export { InputGroup, type InputGroupProps } from './InputGroup'
+export { InputGroup, type InputGroupProps } from './InputGroup.js'

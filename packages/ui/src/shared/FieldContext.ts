@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react'
-import type { Size } from './types'
+import type { Size } from './types.js'
 
 export type FieldContextValue = {
   id: string

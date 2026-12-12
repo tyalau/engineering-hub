@@ -13,4 +13,4 @@ export {
   type PopoverHeaderProps,
   type PopoverTitleProps,
   type PopoverTriggerProps,
-} from './Popover'
+} from './Popover.js'

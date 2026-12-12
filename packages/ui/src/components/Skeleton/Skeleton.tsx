@@ -1,5 +1,5 @@
 import { cn } from '@tyalau/ui/lib/utils'
-import { skeletonVariants, type SkeletonVariantProps } from './variants'
+import { skeletonVariants, type SkeletonVariantProps } from './variants.js'
 
 export type SkeletonProps = React.ComponentProps<'div'> &
   SkeletonVariantProps & {

@@ -1,1 +1,1 @@
-export { Toaster, toast, type ToasterProps } from './Toast'
+export { Toaster, toast, type ToasterProps } from './Toast.js'

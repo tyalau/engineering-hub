@@ -2,9 +2,9 @@
 
 import { useId, useMemo } from 'react'
 import { cn } from '@tyalau/ui/lib/utils'
-import { FieldContext, type FieldContextValue } from '../../shared/FieldContext'
-import type { Size } from '../../shared/types'
-import { Label } from '../Label/Label'
+import { FieldContext, type FieldContextValue } from '../../shared/FieldContext.js'
+import type { Size } from '../../shared/types.js'
+import { Label } from '../Label/Label.js'
 
 export type FieldProps = React.ComponentProps<'div'> & {
   label?: React.ReactNode

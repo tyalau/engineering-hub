@@ -1,9 +1,9 @@
 import { XIcon } from 'lucide-react'
 import { cn } from '@tyalau/ui/lib/utils'
 import { Dialog as DialogPrimitive } from 'radix-ui'
-import { IconButton } from '../IconButton/IconButton'
-import { Portal } from '../Portal'
-import { dialogContentVariants, type DialogContentVariantProps } from './variants'
+import { IconButton } from '../IconButton/IconButton.js'
+import { Portal } from '../Portal/index.js'
+import { dialogContentVariants, type DialogContentVariantProps } from './variants.js'
 
 export type DialogProps = React.ComponentProps<typeof DialogPrimitive.Root>
 
