@@ -1,5 +1,4 @@
 import js from '@eslint/js'
-import turboPlugin from 'eslint-plugin-turbo'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
@@ -11,9 +10,6 @@ export default [
       ecmaVersion: 'latest',
       sourceType: 'module',
       globals: globals.es2021,
-    },
-    plugins: {
-      turbo: turboPlugin,
     },
     rules: {
       'array-callback-return': 'error',
@@ -56,7 +52,6 @@ export default [
       'prefer-rest-params': 'error',
       'prefer-spread': 'error',
       'prefer-template': 'error',
-      'turbo/no-undeclared-env-vars': 'error',
 
       // @typescript-eslint
       '@typescript-eslint/consistent-type-imports': [
