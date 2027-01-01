@@ -44,7 +44,7 @@
     "test:ui": "vitest --ui"
   },
   "devDependencies": {
-    "@storybook/addon-a11y": "^10.6.9",
+    "@storybook/addon-a11y": "^11.1.2",
     "@storybook/addon-docs": "^10.6.9",
     "@storybook/addon-mcp": "^10.6.9",
     "@storybook/addon-themes": "^10.6.9",
