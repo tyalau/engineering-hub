@@ -61,7 +61,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/ui": "^5.1.2",
     "eslint": "^9.39.1",
-    "eslint-plugin-storybook": "^10.6.9",
+    "eslint-plugin-storybook": "^11.1.2",
     "playwright": "^1.65.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.6",
